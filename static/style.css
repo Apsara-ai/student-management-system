@@ -1,0 +1,165 @@
+ /* ===== General Styles ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f6fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== Header ===== */
+h1 {
+    text-align: center;
+    margin-top: 20px;
+    color: #2f3640;
+}
+
+/* ===== Form Container ===== */
+.form-container {
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #dcdde1;
+    border-radius: 5px;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background-color: #273c75;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.form-container button:hover {
+    background-color: #192a56;
+}
+
+/* ===== Table Styles ===== */
+table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: center;
+}
+
+table th {
+    background-color: #273c75;
+    color: #fff;
+}
+
+table tr:nth-child(even) {
+    background-color: #f5f6fa;
+}
+
+table tr:hover {
+    background-color: #dcdde1;
+}
+
+/* ===== Buttons inside Table ===== */
+table button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+table button:hover {
+    opacity: 0.8;
+}
+
+table form button {
+    margin: 0 5px;
+}
+
+/* Delete button style */
+form[action="/delete"] button {
+    background-color: #e84118;
+    color: #fff;
+}
+
+/* Edit button style */
+form[action^="/edit"] button {
+    background-color: #00a8ff;
+    color: #fff;
+}
+
+/* ===== Search Bar ===== */
+.search-container {
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.search-container input, 
+.search-container select, 
+.search-container button {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #dcdde1;
+    font-size: 14px;
+}
+
+.search-container button {
+    background-color: #273c75;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.search-container button:hover {
+    background-color: #192a56;
+}
+
+/* ===== Highlight Search Result ===== */
+.highlight {
+    background-color: #fffa65;
+    color: #000;
+    font-weight: bold;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+
+/* ===== Responsive Design ===== */
+@media screen and (max-width: 768px) {
+    table, .form-container, .search-container {
+        width: 95%;
+    }
+
+    table th, table td {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .form-container input, .form-container button, .search-container input, .search-container select, .search-container button {
+        padding: 8px;
+        font-size: 14px;
+    }
+}

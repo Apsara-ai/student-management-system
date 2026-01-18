@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Student Management System</h1>
+
+<!-- ===== Add Student Form ===== -->
+<div class="form-container">
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Student Name" required>
+        <input type="text" name="roll" placeholder="Roll Number" required>
+        <input type="text" name="dept" placeholder="Department" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <button type="submit">Add Student</button>
+    </form>
+</div>
+
+<!-- ===== Search Bar ===== -->
+<div class="search-container">
+    <form action="/" method="GET">
+        <input type="text" name="query" placeholder="Search students..." value="{{ request.args.get('query', '') }}">
+        <select name="field">
+            <option value="name" {% if request.args.get('field') == 'name' %}selected{% endif %}>Name</option>
+            <option value="roll" {% if request.args.get('field') == 'roll' %}selected{% endif %}>Roll No</option>
+            <option value="dept" {% if request.args.get('field') == 'dept' %}selected{% endif %}>Department</option>
+            <option value="email" {% if request.args.get('field') == 'email' %}selected{% endif %}>Email</option>
+        </select>
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<!-- ===== Student Table ===== -->
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Department</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+        <tr>
+            <td>
+                {% if query and field == 'name' %}
+                    {{ student[0]|replace(query, '<span class="highlight">'+query+'</span>')|safe }}
+                {% else %}
+                    {{ student[0] }}
+                {% endif %}
+            </td>
+            <td>
+                {% if query and field == 'roll' %}
+                    {{ student[1]|replace(query, '<span class="highlight">'+query+'</span>')|safe }}
+                {% else %}
+                    {{ student[1] }}
+                {% endif %}
+            </td>
+            <td>
+                {% if query and field == 'dept' %}
+                    {{ student[2]|replace(query, '<span class="highlight">'+query+'</span>')|safe }}
+                {% else %}
+                    {{ student[2] }}
+                {% endif %}
+            </td>
+            <td>
+                {% if query and field == 'email' %}
+                    {{ student[3]|replace(query, '<span class="highlight">'+query+'</span>')|safe }}
+                {% else %}
+                    {{ student[3] }}
+                {% endif %}
+            </td>
+            <td>
+                <form action="/delete" method="POST" style="display:inline;">
+                    <input type="hidden" name="roll" value="{{ student[1] }}">
+                    <button type="submit">Delete</button>
+                </form>
+                <form action="/edit/{{ student[1] }}" method="GET" style="display:inline;">
+                    <button type="submit">Edit</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>
